@@ -30,6 +30,7 @@ CREATE TABLE produit_tag (
     FOREIGN KEY categorie_id REFERENCES categorie(id),
 );
 
+
 INSERT INTO categorie (nom) 
 VALUE   ('Coffrets cadeaux'),
         ('Mode & Accessoires'),
@@ -75,7 +76,8 @@ VALUE (3,1),
       (5,8),
       (6,9),
       (1,10);
-      
+
+
 
 
 
