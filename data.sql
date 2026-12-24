@@ -35,14 +35,15 @@ CREATE TABLE IF NOT EXISTS produit_tag (
 
 
 INSERT INTO categorie (nom , descriptions) 
-VALUE   ('Coffrets cadeaux', 'Ensemble de coffrets composés de plusieurs articles soigneusement sélectionnés pour offrir lors de différentes occasions.'),
-        ('Mode & Accessoires','Collection accessoires de mode comprenant des montres, des sacs, des bracelets et autres articles pour compléter une tenue.'),
-        ('Parfumerie','Gamme de parfums et de fragrances proposant différentes senteurs pour hommes et femmes.'),
-        ('Beauté','Gamme de parfums et de fragrances proposant différentes senteurs pour hommes et femmes.'),
-        ('Produits religieux','Articles religieux comprenant des tapis de prière, des Corans, des tasbihs et autres accessoires spirituels.'),
-        ('Décoration','Articles décoratifs destinés à embellir les espaces et créer une ambiance agréable, comme les bougies parfumées.'),
-        ('Personnalisation','Produits personnalisables selon les préférences, les besoins et les demandes spécifiques des clients.'),
-        ('Idées cadeaux','Sélection de produits originaux adaptés aux anniversaires, fêtes, célébrations et occasions spéciales.');
+VALUE   ('Coffrets cadeaux', 'Ensemble de coffrets composés de plusieurs articles .'),
+        ('Mode & Accessoires','Collection accessoires des sacs, des bracelets et autres articles.'),
+        ('Parfumerie','Gamme de parfums et de fragrances  pour hommes et femmes.'),
+        ('Beauté','Gamme de parfums et de fragrances pour hommes et femmes.'),
+        ('Produits religieux','Articles religieux comprenant des tapis de prière des Corans et tasbihs.'),
+        ('Décoration','Articles décoratifs destinés à embellir les espaces et créer une ambiance .'),
+        ('Personnalisation','Produits personnalisables selon les préférences.'),
+        ('Idées cadeaux','Sélection de produits originaux adaptés aux anniversaires.');
+UPDATE categorie SET descriptions = 'Ensemble de coffrets composés de plusieurs articles .' WHERE id = 1;
 
 INSERT INTO produit (nom , prix , quantite , categorie_id ,descriptions )
 VALUE   ('Box Cadeau Homme',250,15,1,'Coffret contenant une montre, un parfum et des accessoires.'),
@@ -69,16 +70,16 @@ VALUE   ('Nouveau Produit' ,'récemment ajouté au catalogue.'),
     	('Rupture de stock','Produit temporairement indisponible.');
 
 INSERT IGNORE INTO produit_tag ( tags_id,produit_id)
-VALUE (3,1),
-      (9,2),
-      (7,3),
-      (4,4),
-      (8,5),
-      (9,6),
-      (2,7),
-      (5,8),
-      (6,9),
-      (1,10);
+VALUE (31,1),
+      (39,2),
+      (37,3),
+      (34,4),
+      (38,5),
+      (39,6),
+      (32,7),
+      (35,8),
+      (36,9),
+      (31,10);
     
 
 
