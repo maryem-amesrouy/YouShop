@@ -21,17 +21,24 @@ CREATE TABLE IF NOT EXISTS produit (
     quantite INT NOT NULL ,
     descriptions VARCHAR (200),
     categorie_id INT NOT NULL,
-    FOREIGN KEY (categorie_id) REFERENCES categorie(id)
+    FOREIGN KEY (categorie_id) REFERENCES categorie(id) ON DELETE CASCADE
 
 );
+
+
 
 CREATE TABLE IF NOT EXISTS produit_tag (
     tags_id INT,
     produit_id INT,
     PRIMARY KEY (tags_id , produit_id),
-    FOREIGN KEY (tags_id) REFERENCES tags (id),
-    FOREIGN KEY (produit_id) REFERENCES produit(id)
+    FOREIGN KEY (tags_id) REFERENCES tags (id) ON DELETE CASCADE ,
+    FOREIGN KEY (produit_id) REFERENCES produit(id) ON DELETE CASCADE
 );
+
+
+
+
+
 
 
 INSERT INTO categorie (nom , descriptions) 

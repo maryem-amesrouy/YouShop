@@ -1,16 +1,13 @@
  
 
 <?php 
-   $username = 'root';
-    $password = '';
-
-    $pdo = new PDO ('mysql:host=localhost;dbname=youshop', $username , $password);
+  require __DIR__.'/db.php';
     try {
    
     $sql = "SELECT * FROM categorie";
     $stm = $pdo -> query($sql);
     $categorie = $stm->fetchAll();
-    echo ($categorie);
+    // echo ($categorie);
     } catch (PDOException $e) {
       echo $e->getMessage() . 'Test';
     }
@@ -20,7 +17,7 @@
     $sql = "SELECT * FROM produit";
     $stm = $pdo -> query($sql);
     $produit = $stm->fetchAll();
-    echo ($produit);
+    // echo ($produit);
     } catch (PDOException $e) {
       echo $e->getMessage() . 'Test';
     }
@@ -30,10 +27,25 @@
     $sql = "SELECT * FROM tags";
     $stm = $pdo -> query($sql);
     $tags = $stm->fetchAll();
-    echo ($tags);
+    // echo ($tags);
     } catch (PDOException $e) {
       echo $e->getMessage() . 'Test';
     }
+    //  try {
+    
+    //  $sql = "SELECT tags.nom AS Tags FROM produit
+    //     LEFT JOIN produit_tag ON produits.id = produit_tag.produit_id
+    //     LEFT JOIN tags ON produit_tag.tag_id = tags.id
+    //     GROUP BY produits.id";
+    //  $stmt = $pdo->query($sql);
+    // $produits = $stmt->fetchAll();
+    // echo ($tags);
+    // } catch (PDOException $e) {
+    //   echo $e->getMessage() . 'Test';
+    // }
+
+   
+        
 
 ?>
 
@@ -112,13 +124,16 @@
                 <td class="p-3"><?php echo $categ['id'] ?></td>
                 <td class="p-3 font-medium"><?php echo $categ['nom'] ?></td>
                 <td class="p-3 text-gray-500"><?php echo $categ['descriptions'] ?></td>
-                <td class="p-3 text-right space-x-2 " method="POST" action="supprimer.php">
-                  <a href="#" class="text-blue-600 hover:underline  ">Modifier</a>
-                  <a href="#" class="text-red-600 hover:underline">Supprimer</a>
+                <td class="p-3 text-right  " >
+                  <a href="#" class="border rounded-lg bg-blue-600 text-white font-bold py-2 px-4 rounded flex justify-center items-center hover:underline  ">Modifier</a>
+                <form method="POST" action="delete.php" >
+                  <input type="hidden" name='id' value='<?php echo $categ['id'] ?>'>
+                  <button class="border rounded-lg bg-red-500 text-white font-bold py-2 px-6 rounded flex justify-center items-center hover:underline">Supprimer</button>
+                  </form>
                 </td>
               </tr>
             <?php endforeach;?>
-            <tr>
+            <!-- <tr>
               <td class="p-3">2</td>
               <td class="p-3 font-medium">Vêtements</td>
               <td class="p-3 text-gray-500">Mode homme et femme</td>
@@ -126,7 +141,7 @@
                 <a href="#" class="text-blue-600 hover:underline">Modifier</a>
                 <a href="#" class="text-red-600 hover:underline">Supprimer</a>
               </td>
-            </tr>
+            </tr> -->
           </tbody>
         </table>
       </div>
@@ -171,9 +186,9 @@
               <td class="p-3"><?php echo $tag['id'] ?></td>
               <td class="p-3"><span class="text-gray-700  text-xs font-medium"><?php echo $tag['nom'] ?></span></td>
               <td class="p-3 text-gray-500"><?php echo $tag['descriptions'] ?></td>
-              <td class="p-3 text-right space-x-2" method="POST" action="supprimer.php">
-                <a href="#" class="text-blue-600 hover:underline">Modifier</a>
-                <a href="#" class="text-red-600 hover:underline">Supprimer</a>
+              <td class="p-3 text-right " method="POST" action="delete.php">
+                <a href="#" class="border rounded-lg bg-blue-600 text-white font-bold py-2 px-4 rounded flex justify-center items-center hover:underline">Modifier</a>
+                <a href="#" class="border rounded-lg bg-red-500 text-white font-bold py-2 px-6 rounded flex justify-center items-center hover:underlinee">Supprimer</a>
               </td>
             </tr>
           <?php endforeach;?>
@@ -274,14 +289,14 @@
               <td class="p-3 font-medium"><?php echo $prod['nom'] ?></span></td>
               <td class="p-3"><?php echo $prod['prix'] ?></span></td>
               <td class="p-3"><?php echo $prod['quantite'] ?></td>
-              <td class="p-3">Électronique</td>
+              <td class="p-3"><?php echo $prod['categorie_id'] ?></td>
               <td class="p-3 space-x-1"> 
-                <span class="bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-xs">Promo</span>
+                <span class="bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-xs"><?php echo $prod['tag'] ?></span>
                 <span class="bg-gray-200 text-gray-700 px-2 py-0.5 rounded text-xs">Populaire</span>
               </td>
-              <td class="p-3 text-right space-x-2 "method="POST" action="supprimer.php">
-                <a href="#" class="text-blue-600 hover:underline">Modifier</a>
-                <a href="#" class="text-red-600 hover:underline">Supprimer</a>
+              <td class="p-3 text-right  "method="POST" >
+                <a href="#" class="border rounded-lg bg-blue-600 text-white font-bold py-2 px-4 rounded flex justify-center items-center hover:underline">Modifier</a>
+                <a href="#" class="border rounded-lg bg-red-500 text-white font-bold py-2 px-6 rounded flex justify-center items-center hover:underline" action="delete.php" type="submit">Supprimer</a>
               </td>
               <?php endforeach;?>
             </tr>
